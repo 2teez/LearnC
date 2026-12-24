@@ -46,7 +46,7 @@ function create_cmake() {
         echo "# file(GLOB_RECURSE SOURCES src/*.c)"
         echo "# then change the following line to use glob to find source files"
         echo "# target_sources(\${PROJECT_NAME} PRIVATE \${SOURCES})"
-        echo "target_sources(\${PROJECT_NAME} PRIVATE src/${filename%.*}.c)"
+        echo "target_sources(\${PROJECT_NAME} PRIVATE ${filename%.*}.c)"
         echo "target_compile_features(\${PROJECT_NAME} PRIVATE c_std_23)"
         #echo "target_link_libraries(\${PROJECT_NAME} )"
     } > "${cfilename}"
