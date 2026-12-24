@@ -63,7 +63,7 @@ function create_makefile() {
         echo ""
         echo "${filename}.o: ${filename}.c"
         echo ""
-        printf '%s\n'"\tgcc -Wall -std=c17 -c ${filename}.c -o ${filename}.o"
+        printf '%s\n'"\tclang -Wall -Wextra -pedantic -std=c23 -c ${filename}.c -o ${filename}.o"
         echo ""
         printf "run:\n"
         printf '%s\n'"\t./${filename}"
@@ -193,7 +193,8 @@ while getopts "${optstring}" opt; do
             while read -r -e -p "Compile and Run either with 'make' or 'cmake' [m/c]: " line; do
                 case "${line,,}" in
                     m)
-                        gcc -Wall -std=c17  -o "${file_o_run}" "${filename}"
+                        rm -r Makefile
+                        clang -Wall -Wextra -pedantic -std=c23  -o "${file_o_run}" "${filename}"
                         chmod +x "${file_o_run}"
                         # make a makefile
                         create_makefile "${file_o_run}"
