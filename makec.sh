@@ -16,6 +16,7 @@ function usage() {
     echo "-a    : Create a c file with a corresponding header file."
     echo "-c    : Create a CMakeLists.txt file."
     echo "-g    : Create a generic c file."
+    echo "-G    : Create a standalone c file."
     echo "-h    : helper function"
     echo "-r    : Compile and Run a c file."
     exit 1
@@ -134,7 +135,7 @@ if [[ "${#}" != 2 ]]; then
     usage
 fi
 
-optstring="a:c:d:g:r:h"
+optstring="a:c:d:g:G:r:h"
 
 while getopts "${optstring}" opt; do
     case "${opt}" in
@@ -177,6 +178,13 @@ while getopts "${optstring}" opt; do
           create_file "${filename}"
           ./"${0}" -c "${filename}"
         ;;
+        G)
+            # create a standalone c file
+            filename="${OPTARG,,}"
+            create_file "${filename}"
+            gcc -Wall -std=c23 -o "${filename%.*}" "${filename}" && ./"${filename%.*}"
+            rm -f "${filename%.*}"
+            ;;
         h) usage
         ;;
         r)
