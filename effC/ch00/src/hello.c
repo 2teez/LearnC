@@ -1,0 +1,11 @@
+/* hello.c */
+
+/* A complete C Program */
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char **argv) {
+
+  puts("Hello, World!");
+  return EXIT_SUCCESS;
+}
